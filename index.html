@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bonita – קורסי ציפורניים · וואטסאפ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Playpen+Sans+Hebrew:wght@400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, feminine, personal – a teacher inviting girls to learn
+   IDEA: a nail-tip swatch fan, the colour chart every nail desk has
+   PICTURE: a fan of polished almond tips in rose shades with gloss
+   COLOUR and TYPE: blush ground, deep rose, gold accent; Heebo + Great Vibes logo
+   LAYOUT: hero poster, course cards, 3 steps, Instagram, WhatsApp close */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1ee,#1e1517);--bg2:light-dark(#efe4e1,#2a1d20);
+--ink:light-dark(#2b2023,#f4ebe8);--soft:light-dark(#6f5f63,#c9b6b9);
+--rose:light-dark(#8c4656,#c98a98);--deep:light-dark(#7a3a4a,#dba5b1);
+--gold:light-dark(#c49aa3,#a8747f);--card:light-dark(#fbf8f6,#2a1d20);
+--line:light-dark(#e6d6d6,#43303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+.pain .turn,.story blockquote{font-family:"Playpen Sans Hebrew",Heebo,Arial,sans-serif}
+.story cite{font-family:Heebo,Arial,sans-serif}
+h1,h2,h3,.btn,.tag,.kicker,.story .hello{font-family:Heebo,Arial,sans-serif}
+a{color:inherit}
+.band{padding:clamp(36px,6vw,80px) max(5vw,18px)}
+.wrap{max-width:1140px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,18px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:400 34px/1 "Great Vibes",cursive;color:var(--deep);text-decoration:none;direction:ltr}
+.logo small{font:500 11px/1 Heebo,sans-serif;letter-spacing:.32em;color:var(--soft);margin-inline-start:6px;vertical-align:middle}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--rose);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 8px 22px -12px var(--rose);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.sm{min-height:44px;padding:8px 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--deep);border:2px solid var(--rose);box-shadow:none}
+.btn svg{width:22px;height:22px;flex:none}
+.hero{background:radial-gradient(120% 90% at 15% 0%,var(--bg2),var(--bg) 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kicker{color:var(--deep);font-weight:700;font-size:16px;margin:0 0 10px}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.08;margin:0 0 18px;font-weight:800;text-wrap:balance}
+.lead{font-size:19px;color:var(--soft);max-width:44ch;margin:0 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{list-style:none;display:inline-flex;flex-wrap:nowrap;align-items:center;gap:.35em;max-width:100%;overflow:hidden;padding:2px 0;margin:20px 0 0;font-weight:700;font-size:15px;white-space:nowrap}
+.facts li{flex:none;background:var(--card);border:1.5px solid var(--gold);color:var(--deep);border-radius:999px;padding:.4em .65em}
+
+.fig{position:relative;aspect-ratio:4/5;max-width:460px;width:100%;justify-self:center;border-radius:240px 240px 32px 32px;overflow:hidden;background:linear-gradient(180deg,light-dark(#efe4e1,#2a1d20),light-dark(#c99aa5,#6b3241))}
+.arch{position:absolute;inset:14px;border:2px solid var(--gold);border-radius:226px 226px 22px 22px;opacity:.7}
+.fig img{position:absolute;left:50%;top:6%;width:88%;height:auto;transform:translateX(-50%);animation:rise .9s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 18px 24px rgba(90,20,45,.25))}
+.sig{position:absolute;bottom:14px;inset-inline-end:22px;font:400 46px/1 "Great Vibes",cursive;color:#fff;text-shadow:0 2px 12px rgba(80,30,40,.5);direction:ltr}
+@keyframes rise{from{opacity:0;transform:translate(-50%,24px)}}
+@media(prefers-reduced-motion:reduce){.fig img{animation:none}html{scroll-behavior:auto}}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 32px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.card h3{font-size:22px;margin:4px 0 0;line-height:1.2}
+.card p{margin:0;color:var(--soft);flex:1}
+.card .tag{align-self:flex-start;font-size:14px;font-weight:700;color:var(--deep);background:var(--bg2);border-radius:999px;padding:3px 12px}
+.card .btn{align-self:flex-start;margin-top:8px}
+.story{max-width:720px}
+.story p{margin:0 0 16px;font-size:18px}
+.story .hello{font-size:clamp(22px,3vw,26px);font-weight:700;color:var(--deep);margin-bottom:6px}
+.story .how{font-weight:700;margin-bottom:10px}
+.story blockquote{margin:26px 0;padding:22px 26px;border-radius:22px;background:var(--bg2);font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.3;color:var(--deep)}
+.story cite{display:block;margin-top:8px;font-size:15px;font-weight:400;font-style:normal;color:var(--soft)}
+.reviews{background:var(--bg2)}
+.bubbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.bub{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px 22px 22px 6px;padding:22px 24px;box-shadow:0 10px 26px -18px rgba(60,20,30,.4)}
+.bub img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:16px}
+.bub blockquote{margin:0;font-size:17px;line-height:1.65}
+.bub mark{background:linear-gradient(transparent 62%,light-dark(#ecc6cd,#6b3241) 62%);color:inherit}
+.bub figcaption{margin-top:12px;font-size:15px;font-weight:700;color:var(--deep)}
+.shots-t{font-size:clamp(20px,2.6vw,24px);margin:44px 0 6px}
+.msgs{columns:3 260px;column-gap:16px}
+.tile.msg{display:block;width:100%;aspect-ratio:auto;margin:0 0 16px;break-inside:avoid;border:1px solid var(--line);background:#efe7de;box-shadow:0 10px 26px -18px rgba(60,20,30,.4)}
+.tile.msg img{height:auto}
+.tile.msg:hover img{transform:none}
+.mq{margin:0 0 16px;break-inside:avoid}
+.mq blockquote{margin:0;font:700 clamp(18px,2.2vw,21px)/1.35 "Playpen Sans Hebrew",Heebo,Arial,sans-serif;color:var(--deep);background:linear-gradient(transparent 62%,light-dark(#ecc6cd,#6b3241) 62%);display:inline}
+.mq figcaption{margin:8px 0 12px;font-size:14px;font-weight:700;color:var(--soft)}
+.mq .tile.msg{margin:0}
+.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tile{padding:0;border:0;border-radius:18px;overflow:hidden;aspect-ratio:1;cursor:zoom-in;background:var(--bg2)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.tile:hover img{transform:scale(1.05)}
+.tile:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(30,15,20,.88);display:grid;place-items:center;padding:20px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:88vh;border-radius:18px}
+.lbx{position:absolute;top:14px;inset-inline-start:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#6b3241;font-size:30px;line-height:1;cursor:pointer}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.vsl{padding-top:clamp(20px,3vw,36px)}
+.vsl .wrap{max-width:860px;text-align:center}
+.vsl .sub{margin-inline:auto}
+.vbox{border-radius:24px;overflow:hidden;background:#000;box-shadow:0 22px 44px -26px rgba(60,20,30,.6);border:1px solid var(--line)}
+.vbox video{display:block;width:100%;height:auto;aspect-ratio:576/320;background:#000}
+.vsl .btn{margin-top:22px}
+.pain{background:var(--bg2)}
+.pain .wrap,.fit .wrap,.faq .wrap{max-width:820px}
+.pain p{font-size:18px;margin:0 0 16px}
+.loop{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.loop li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px}
+.pain .turn{font-size:clamp(20px,2.6vw,24px);font-weight:700;color:var(--deep)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 28px}
+.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.shots figcaption{padding:12px 16px;font-weight:700;color:var(--deep);font-size:16px}
+@media(max-width:560px){.shots{grid-template-columns:minmax(0,1fr)}}
+.grads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grads figure{margin:0;position:relative;border-radius:20px;overflow:hidden;background:var(--bg2);aspect-ratio:4/5}
+.grads figure.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.grads figure.wide{grid-column:span 2;aspect-ratio:auto}
+.grads img{display:block;width:100%;height:100%;object-fit:cover}
+.grads figcaption{position:absolute;bottom:12px;inset-inline-start:12px;background:var(--rose);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:4px 14px}
+@media(max-width:760px){.grads{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grads figure.big{grid-row:auto;aspect-ratio:1}}
+.then{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 24px}
+.then figure{margin:0;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.then img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.then figcaption{padding:10px 14px;font-weight:700;color:var(--deep);font-size:15px}
+.then.dips{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.dips-t{font-weight:700;color:var(--deep);margin:22px 0 0!important}
+.conf .big{font-family:"Playpen Sans Hebrew",Heebo,Arial,sans-serif;font-size:clamp(24px,3.4vw,32px);font-weight:700;line-height:1.3;color:var(--deep);margin:6px 0 14px}
+.conf .ck{width:38px;height:38px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.conf.small{background:var(--bg2)}
+.offer .num{width:46px;height:46px;border-radius:50%;background:var(--rose);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.acr{margin-top:18px;display:flex;gap:16px;align-items:flex-start;background:var(--card);border:2px solid var(--rose);border-radius:22px;padding:22px 24px}
+.acr .num{flex:none;width:56px;height:56px;font-size:20px}
+.acr h3{font-size:22px;margin:8px 0 6px;line-height:1.2}
+.acr p{margin:0;color:var(--soft)}
+.acr.self{border-color:var(--gold);border-style:dashed}
+@media(max-width:560px){.acr{flex-direction:column;gap:10px}}
+.acr .tag{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--rose);border-radius:999px;padding:3px 12px}
+.bonus{margin-top:44px}
+.bonus h3.t{font-size:clamp(24px,3vw,30px);margin:0 0 18px}
+.bonus .card{border:2px dashed var(--gold)}
+.bonus .tag{background:var(--rose);color:#fff}
+.support{background:var(--card);border:2px dashed var(--gold);border-radius:22px;padding:clamp(20px,3vw,30px);margin-bottom:18px}
+.support h3{font-size:clamp(22px,2.6vw,26px);margin:10px 0 6px}
+.support>p{color:var(--soft);margin:0 0 16px}
+.support ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.support li{background:var(--bg2);border-radius:16px;padding:14px 16px}
+.support li:first-child{grid-column:1/-1}
+.support li b{display:block;color:var(--deep);margin-bottom:2px}
+.offer .mid{text-align:center;margin-top:34px}
+.fit ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:14px}
+.fit li{display:flex;gap:12px;align-items:flex-start;font-size:18px}
+.fit .ck{flex:none;width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;margin-top:2px}
+.fit .note{background:var(--bg2);border-radius:18px;padding:16px 20px;margin:0}
+.faq{background:var(--bg2)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:44px}
+.faq details p{margin:0 0 16px;color:var(--soft)}
+[hidden]{display:none!important}
+.hero .ctas .btn svg{display:none}
+.signup .wrap{max-width:620px}
+#sf{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+#sf label{display:grid;gap:6px;font-weight:700}
+#sf input,#sf select{font:16px Heebo,Arial,sans-serif;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:100%}
+#sf input:focus-visible,#sf select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#sf .btn{border:0;cursor:pointer;width:100%}
+.err{color:var(--rose);margin:0;font-weight:700}
+.done{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;text-align:center}
+.done h3{font-size:24px;margin:0 0 8px}.done p{color:var(--soft);margin:0 0 18px}
+.wabox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,40px);text-align:center}
+.wabox .sub{margin-inline:auto}
+.wabtn{background:#25d366;color:#fff;font-size:19px;min-height:56px;padding:14px 32px;box-shadow:0 10px 24px -12px #25d366}
+.wabtn svg{width:26px;height:26px}
+.wanote{margin:16px 0 0;color:var(--soft);font-size:15px}
+.steps{background:var(--bg2)}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--rose);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.steps h3{margin:4px 0 4px;font-size:20px}
+.steps p{margin:0;color:var(--soft)}
+.ig{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,32px)}
+.ig .ic{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#c99aa5,#8c4656 60%,#6b3241);display:grid;place-items:center}
+.ig h3{margin:0 0 4px;font-size:22px}.ig p{margin:0;color:var(--soft)}
+.close{background:var(--deep);color:#fff;text-align:center}
+.close h2{color:#fff}.close .sub{color:#f3dde2;margin-inline:auto}
+.close .btn{background:#fff;color:var(--deep)}
+:root[data-theme=dark] .close,.close{background:linear-gradient(135deg,#6b3241,#a8606e)}
+footer{text-align:center;padding:26px 18px 96px;color:var(--soft);font-size:15px}
+.float{position:fixed;inset-inline-start:18px;bottom:18px;z-index:6;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.float svg{width:32px;height:32px}
+@media(max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .fig{order:-1;max-width:360px;margin:0 auto}
+ .lead{max-width:none}
+ .ig{grid-template-columns:auto minmax(0,1fr)}.ig .btn{grid-column:1/-1;justify-self:stretch}
+ nav .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top" aria-label="Bonita">Bonita <small>YOUR NAILS</small></a>
+  <a class="btn sm wa" href="#" data-msg="היי ימית, אשמח לשמוע על המחזור הקרוב של הקורס">לשריין מקום</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker">קורס ג'ל ואקריל למתחילות מגיל 13 ומעלה · ימית קרעין · אור יהודה</p>
+      <h1>לבנות בסיס חזק. לצאת עם ביטחון</h1>
+      <p class="lead">קורס ציפורניים מקצועי לנערות מגיל 13 ומעלה שרוצות להתחיל נכון — בקבוצה של עד 2 תלמידות, עם ליווי אישי באור יהודה. מדריכה שיושבת לידך, מתקנת בזמן אמת ומלמדת אותך נכון מההתחלה.</p>
+      <div class="ctas">
+        <a class="btn wa" href="#" data-msg="היי ימית, אשמח לשמוע על המחזור הקרוב של הקורס">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+          לשריון מקום במחזור ההרשמה הקרוב
+        </a>
+        <a class="btn ghost" href="#offer">מה לומדים?</a>
+      </div>
+      <ul class="facts">
+        <li>עד 2 תלמידות בקבוצה</li>
+        <li>המחזור הקרוב: 11.1</li>
+        <li>נשארו 4 מקומות</li>
+      </ul>
+    </div>
+    <div class="fig">
+      <div class="arch"></div>
+      <img src="yamit.webp" alt="ימית קרעין, מדריכת ציפורניים" width="726" height="1476">
+      <span class="sig">Bonita</span>
+    </div>
+  </div>
+</header>
+
+<section class="band vsl" id="video">
+  <div class="wrap">
+    <h2>תני לי 3 דקות</h2>
+    <p class="sub">לפני שאת ממשיכה לגלול, שבי ותקשיבי לי רגע.</p>
+    <div class="vbox"><video controls playsinline preload="metadata" poster="g/poster.jpg" width="576" height="320"><source src="g/vsl2.mp4" type="video/mp4"></video></div>
+    <a class="btn wa" href="#" data-msg="היי ימית, ראיתי את הסרטון ואשמח לשמוע על המחזור הקרוב של הקורס">לשריון מקום במחזור ההרשמה הקרוב</a>
+  </div>
+</section>
+
+<section class="band pain" id="pain">
+  <div class="wrap">
+    <h2>לא חסר לך כישרון. חסרה לך מישהי שתעמוד לידך.</h2>
+    <p>את מרגישה שיש לך ידיים טובות ושציפורניים זה הכיוון. אבל משהו עוצר אותך. אולי את מפחדת:</p>
+    <ul class="loop">
+      <li>לשבת בכיתה עם עוד 20 בנות, בלי שמישהי באמת רואה מה את עושה</li>
+      <li>לצאת עם תעודה ביד, אבל בלי ביטחון לקבל לקוחה ראשונה</li>
+      <li>ללמוד את המקצוע האמיתי לבד בשטח, מטעויות ומעוד ועוד השתלמויות</li>
+    </ul>
+    <p class="turn">אני יודעת, כי בדיוק ככה אני התחלתי. ולכן בניתי קורס אחר.</p>
+  </div>
+</section>
+
+<section class="band conf" id="confidence">
+  <div class="wrap">
+    <h2>ממה נבנה הביטחון?</h2>
+    <p class="big">ביטחון לא מבטיחים.<br>ביטחון בונים.</p>
+    <p class="sub">כל חלק בקורס נועד לתת לך תחושת מסוגלות אמיתית: יסודות נכונים, עבודה בטוחה, תרגול מעשי עם תיקון אישי, ותעודה וליווי גם אחרי שהקורס נגמר.</p>
+    <div class="grid">
+      <article class="card"><span class="ck">✓</span><h3>יסודות נכונים מההתחלה</h3><p>מבנה אנטומי נכון של הציפורן הוא ההבדל בין עבודה שמחזיקה שבועות לבין ג׳ל שמתקלף אחרי יומיים. כאן לומדים את זה מסודר, מהבסיס.</p></article>
+      <article class="card"><span class="ck">✓</span><h3>עבודה בטוחה עם חומרים</h3><p>חומרים שמתאימים לגיל ולציפורן, סטריליות, חיטוי כלים והיגיינה — הכללים שסרטונים כמעט לא מראים, וכאן הם חלק מהלימוד.</p></article>
+      <article class="card"><span class="ck">✓</span><h3>תרגול מעשי על מודליסטית</h3><p>לא רק תיאוריה: עובדים בידיים על מודליסטית, ואני צמודה אלייך ומתקנת כל תנועה בזמן אמת — עד שזה יושב נכון.</p></article>
+      <article class="card"><span class="ck">✓</span><h3>עד 2 תלמידות, תעודה וליווי</h3><p>קבוצה קטנטנה עם יחס אישי מלא, תעודה מקצועית בסיום, וקבוצת וואטסאפ וליווי אישי גם בצעדים הראשונים אחרי הקורס.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band offer" id="offer">
+  <div class="wrap">
+    <h2>מה לומדים בקורס לק ג'ל למתחילות</h2>
+    <p class="sub">4 מפגשים של כ־5 שעות כל אחד, בסטודיו באור יהודה. כל שלב בונה את הבסיס לשלב הבא. ורוצה גם אקריל? מוסיפים עוד 2 מפגשים.</p>
+    <div class="shots">
+      <figure><img src="g/class.webp" alt="תלמידות מתרגלות על מודליסטיות בסטודיו Yamita Bonita" loading="lazy" width="471" height="832" style="object-position:50% 60%"><figcaption>ככה זה נראה בקורס: מתרגלות בידיים, ואני לידך</figcaption></figure>
+      <figure><img src="g/studio.webp" alt="עמדות העבודה בסטודיו עם חוברת הקורס וערכה לכל תלמידה" loading="lazy" width="900" height="1600" style="object-position:50% 55%"><figcaption>עמדה מוכנה לכל תלמידה, עם חוברת מקצועית וערכה</figcaption></figure>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="num">1</div><h3>כל מה שאף אחד לא מסביר לך לפני שמתחילים</h3><p>המפגש העיוני: עוברות יחד על החוברת המקצועית שתקבלי, עם כל הידע שצריך לפני שנוגעים ביד של לקוחה.</p></article>
+      <article class="card"><div class="num">2</div><h3>מבינה את הציפורן, לא רק מורחת לק</h3><p>מניקור מכשירי ומבנה אנטומי של הציפורן, כדי שהעבודה תחזיק ותיראה מקצועית.</p></article>
+      <article class="card"><div class="num">3</div><h3>מתרגלת על ידיים אמיתיות</h3><p>עבודה על מודליסטית בליווי צמוד. אני לידך, רואה כל תנועה ומתקנת בזמן אמת.</p></article>
+      <article class="card"><div class="num">4</div><h3>יוצאת עם עבודה שאת גאה בה</h3><p>עבודת גמר ותעודה מקצועית ביד.</p></article>
+    </div>
+    <div class="acr">
+      <div class="num" dir="ltr">+2</div>
+      <div><span class="tag">אפשרות המשך</span><h3>רוצה ללמוד גם בנייה באקריל?</h3><p>אחרי קורס הג'ל אפשר להוסיף עוד 2 מפגשים של בניית ציפורניים באקריל, <strong>במחיר מוזל לבוגרות הקורס</strong>. ככה יוצאים עם ג'ל וגם אקריל ביד.</p></div>
+    </div>
+    <div class="acr self">
+      <div class="num" aria-hidden="true">💅</div>
+      <div><span class="tag">גם לעצמך</span><h3>לומדות לעשות ציפורניים גם לעצמך</h3><p>כבר 15 שנה אני עושה ציפורניים לעצמי, ואף אחת לא עשתה לי ציפורניים. בקורס אני מלמדת אותך לעשות את זה לבד, לעצמך, <strong>וזה חוסך לך לא מעט כסף</strong>.</p></div>
+    </div>
+    <div class="bonus">
+      <h3 class="t">וזה לא הכל.</h3>
+      <div class="support">
+        <span class="tag" style="display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px">בונוס</span>
+        <h3>ליווי אישי ללא הגבלת זמן</h3>
+        <p>הקורס נגמר, אבל את לא נשארת לבד. ככה זה נראה בפועל:</p>
+        <ul>
+          <li><b>2 מפגשי צפייה בסטודיו בסיום הקורס</b>באה לסטודיו, רואה איך זה עובד מקרוב ומחזקת את מה שלמדת, לפני שאת יוצאת לעבוד.</li>
+          <li><b>שולחת לי עבודות לתיקון</b>מצלמת, שולחת, ומקבלת ממני הערות מדויקות.</li>
+          <li><b>שיחות בוואטסאפ</b>שאלה, התלבטות או תקלה עם לקוחה? אני כאן.</li>
+          <li><b>מענה תוך 12 שעות לכל היותר</b>ובדרך כלל הרבה פחות.</li>
+          <li><b>עזרה בצעדים הראשונים בעסק</b>אני איתך גם כשאת מתחילה לקבל לקוחות משלך.</li>
+        </ul>
+      </div>
+      <div class="grid">
+        <article class="card"><span class="tag">בונוס</span><h3>סודות השיווק</h3><p>צילום ושיווק: איך לצלם את העבודות שלך כך שייראו מקצועיות, ואיך לשווק את עצמך כדי שיגיעו אלייך לקוחות.</p></article>
+      </div>
+    </div>
+    <div class="mid"><a class="btn wa" href="#" data-msg="היי ימית, אשמח לשמוע על המחזור הקרוב של הקורס">לשריון מקום במחזור ההרשמה הקרוב</a></div>
+  </div>
+</section>
+
+<section class="band conf small" id="small-group">
+  <div class="wrap">
+    <h2>למה דווקא קבוצה של עד 2 תלמידות?</h2>
+    <div class="grid">
+      <article class="card"><span class="ck">✓</span><h3>תיקון אישי בזמן אמת</h3><p>אני יושבת לידך, רואה כל תנועה ומתקנת אחיזה, זווית ולחץ בדיוק כשזה קורה — לפני שהרגל שגוי מתקבע.</p></article>
+      <article class="card"><span class="ck">✓</span><h3>ביטחון, גם אם את ביישנית</h3><p>בקבוצה קטנטנה אין קהל ואין תחרות. את יכולה לשאול כל שאלה, לטעות ולנסות שוב — בלי לחץ ובלי מבוכה.</p></article>
+      <article class="card"><span class="ck">✓</span><h3>קצב שמתאים לך</h3><p>מתקדמות כשאת מוכנה, חוזרות על מה שצריך עוד תרגול. אף אחת לא נשארת מאחור ואף אחת לא מחכה לכיתה שלמה.</p></article>
+      <article class="card"><span class="ck">✓</span><h3>ליווי גם אחרי הקורס</h3><p>הקורס לא נגמר בתעודה: קבוצת וואטסאפ וליווי אישי שלי גם כשאת מתחילה לתרגל ולעבוד בעצמך.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band fit" id="fit">
+  <div class="wrap">
+    <h2>ככה תדעי שהקורס מתאים לך</h2>
+    <ul>
+      <li><span class="ck">✓</span>את מתחילה מאפס ורוצה ללמוד נכון מהיסודות, ולא לתקן הרגלים רעים אחר כך</li>
+      <li><span class="ck">✓</span>את בת 13 ומעלה, אוהבת ציפורניים ומרגישה שיש לך ידיים טובות</li>
+      <li><span class="ck">✓</span>את רוצה מקצוע ביד כבר מגיל צעיר, וללמוד אותו נכון מההתחלה</li>
+      <li><span class="ck">✓</span>את רוצה לדעת לעשות לעצמך ציפורניים יפות ולחסוך כסף</li>
+      <li><span class="ck">✓</span>את רוצה ללמוד בידיים, עם מישהי שמתקנת אותך, ולא לשבת לבד</li>
+      <li><span class="ck">✓</span>הכי מפחיד אותך לצאת לשטח לבד, ואת רוצה מישהי שתהיה שם גם אחרי</li>
+    </ul>
+    <p class="note">כבר עובדת בתחום ורוצה לשדרג? <a class="wa" href="#" data-msg="היי ימית, אני כבר עובדת בתחום ורוצה לשמוע על ההשתלמויות ומסלול האקריל">יש לי גם השתלמויות למקצועיות ומסלול אקריל, שלחי לי הודעה ואספר לך</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="wrap story">
+    <h2>אם עוד לא הכרנו...</h2>
+    <p class="hello">נעים מאוד, ימית קרעין. בת 37, נשואה + 3 ילדים מקסימים.</p>
+    <p class="how">וככה הכל התחיל:</p>
+    <p>כשסיימתי י"ב, ציפורניים בכלל לא היו בתוכניות. זה לא היה חלום ילדות. ההורים שלי רצו שאלמד ואוציא תואר או תעודה, ואמא שלי הלכה איתי ממכללה למכללה באור יהודה ובקריית אונו. ישבתי מול יועצים ושמעתי על מסלולים, ופשוט לא התחברתי לכלום. הייתי במשבר. מה יהיה איתי? לא רציתי ללמוד משהו רק כדי לסמן V.</p>
+    <blockquote>"יש לך ידיים טובות. למה שלא תנסי את תחום היופי?"<cite>אמא שלי, האישה הכי חכמה בעולם</cite></blockquote>
+    <p>בהתחלה היא בכלל הציעה שיננית, ועל זה אמרתי "בשום אופן לא!". אבל ביוטי? בואי ננסה. היא רשמה אותי לאקדמיית ביוטי בתל אביב, ונסעתי לשם פעמיים בשבוע תוך כדי השירות הלאומי.</p>
+    <p>למדתי בכיתה עם עוד 20 בנות ויצאתי עם תעודה, אבל בלי ליווי ובלי מדריכה שתתקן אותי בזמן אמת ותהיה שם גם אחר כך. את הקורס האמיתי שלי עשיתי לבד: בשטח, בעבודה, בטעויות. משם צמחתי. השקעתי עשרות אלפי שקלים בהשתלמויות, עד שהגעתי ליומן מלא.</p>
+    <p class="dips-t">התעודות הראשונות שלי, מג'יג'י אקדמי:</p>
+    <div class="then dips">
+      <figure><img src="g/dip1.webp" alt="תעודת בניית ציפורניים מג'יג'י אקדמי, 2009" loading="lazy" style="object-position:50% 50%"><figcaption>בניית ציפורניים · 2009</figcaption></figure>
+      <figure><img src="g/dip2.webp" alt="תעודת מניקור פדיקור מג'יג'י, 2010" loading="lazy" style="object-position:50% 45%"><figcaption>מניקור פדיקור · 2010</figcaption></figure>
+      <figure><img src="g/dip3.webp" alt="תעודת שעווה ועיצוב גבות מג'יג'י, 2010" loading="lazy" style="object-position:50% 50%"><figcaption>שעווה ועיצוב גבות · 2010</figcaption></figure>
+    </div>
+    <div class="then">
+      <figure><img src="g/old.webp" alt="עמדת העבודה הראשונה של ימית" loading="lazy" style="object-position:50% 60%"><figcaption>אז: המקום הישן, משם הכל התחיל</figcaption></figure>
+      <figure><img src="g/studio.webp" alt="הסטודיו של ימית היום באור יהודה" loading="lazy" style="object-position:50% 30%"><figcaption>היום: הסטודיו באור יהודה</figcaption></figure>
+    </div>
+    <p>היום, אחרי שייצבתי את העסק, הבנתי מה הדבר הבא: <strong>לתת לבנות בגיל שבו אני הייתי אז את הבסיס החזק והביטחון שאני הייתי צריכה.</strong></p>
+    <p>לכן הקורסים שלי בנויים אחרת: אני לידך, מתקנת בזמן אמת, ומלמדת את כל היסודות כמו שצריך. וגם כשהקורס נגמר, אני ממשיכה ללוות אותך, כדי שלא תצאי לשטח לבד כמו שאני יצאתי.</p>
+  </div>
+</section>
+
+<section class="band reviews" id="reviews">
+  <div class="wrap">
+    <h2>מה התלמידות אומרות</h2>
+    <p class="sub">"ההצלחה של התלמידות שלי זו ההצלחה שלי." צילומי מסך אמיתיים מהוואטסאפ שלי. לחצי על הודעה כדי להגדיל.</p>
+    <div class="msgs">
+      <figure class="mq"><button class="tile msg" type="button" data-full="g/msg5.webp" aria-label="הגדלת ההודעה"><img src="g/msg5.webp" alt="הודעה מאמא של תלמידה" loading="lazy"></button></figure>
+      <figure class="mq"><button class="tile msg" type="button" data-full="g/msg1.webp" aria-label="הגדלת ההודעה"><img src="g/msg1.webp" alt="הודעת תודה מתלמידה בסיום הקורס, חלק ראשון" loading="lazy"></button></figure>
+      <figure class="mq"><button class="tile msg" type="button" data-full="g/msg6.webp" aria-label="הגדלת ההודעה"><img src="g/msg6.webp" alt="הודעה מתלמידה אחרי השיעור הראשון" loading="lazy"></button></figure>
+      <figure class="mq"><button class="tile msg" type="button" data-full="g/msg2.webp" aria-label="הגדלת ההודעה"><img src="g/msg2.webp" alt="הודעת תודה מתלמידה בסיום הקורס, חלק שני" loading="lazy"></button></figure>
+      <figure class="mq"><button class="tile msg" type="button" data-full="g/msg8.webp" aria-label="הגדלת ההודעה"><img src="g/msg8.webp" alt="הודעת תודה מתלמידה" loading="lazy"></button></figure>
+      <figure class="mq"><button class="tile msg" type="button" data-full="g/msg7.webp" aria-label="הגדלת ההודעה"><img src="g/msg7.webp" alt="הודעת תודה מתלמידה" loading="lazy"></button></figure>
+      <figure class="mq"><button class="tile msg" type="button" data-full="g/msg3.webp" aria-label="הגדלת ההודעה"><img src="g/msg3.webp" alt="שיחה עם תלמידה בסיום הקורס" loading="lazy"></button></figure>
+      <figure class="mq"><button class="tile msg" type="button" data-full="g/msg4.webp" aria-label="הגדלת ההודעה"><img src="g/msg4.webp" alt="הודעה מתלמידה" loading="lazy"></button></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="grads">
+  <div class="wrap">
+    <h2>יוצאות עם תעודה ביד</h2>
+    <p class="sub">רגעים מסיום הקורסים, עם התלמידות שלי.</p>
+    <div class="grads">
+      <figure class="big"><img src="g/grad1.webp" alt="ימית עם בוגרות סדנת לק ג'ל לילדות עם תעודות" loading="lazy" style="object-position:50% 40%"></figure>
+      <figure><img src="g/grad4.webp" alt="ימית עם בוגרת עם תעודה" loading="lazy" style="object-position:50% 30%"></figure>
+      <figure><img src="g/grad5.webp" alt="ימית עם בוגרת עם תעודה" loading="lazy" style="object-position:50% 40%"></figure>
+      <figure><img src="g/grad2.webp" alt="ימית עם בוגרת עם תעודה" loading="lazy" style="object-position:50% 40%"></figure>
+      <figure><img src="g/grad3.webp" alt="ימית עם בוגרת עם תעודה" loading="lazy" style="object-position:50% 40%"></figure>
+      <figure><img src="g/grad9.webp" alt="ימית עם שתי בוגרות עם תעודות" loading="lazy" style="object-position:50% 50%"></figure>
+      <figure><img src="g/grad7.webp" alt="ימית עם בוגרת עם תעודה" loading="lazy" style="object-position:50% 35%"></figure>
+      <figure><img src="g/grad8.webp" alt="ימית עם בוגרת עם תעודה" loading="lazy" style="object-position:50% 30%"></figure>
+      <figure><img src="g/grad6.webp" alt="ימית עם בוגרות סדנת לק ג'ל לילדות עם תעודות" loading="lazy" style="object-position:50% 35%"></figure>
+      <figure><img src="g/grad12.webp" alt="ימית עם בוגרת עם תעודה בסטודיו" loading="lazy" style="object-position:50% 40%"></figure>
+      <figure class="wide"><img src="g/grad11.webp" alt="ימית עם שתי בוגרות עם תעודות בסטודיו" loading="lazy" style="object-position:50% 35%"></figure>
+      <figure><img src="g/grad10.webp" alt="ימית עם בוגרת עם תעודה" loading="lazy" style="object-position:50% 40%"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="works">
+  <div class="wrap">
+    <h2>עבודות של התלמידות</h2>
+    <p class="sub">ככה נראות עבודות של בנות שלמדו אצלי.</p>
+    <div class="gal">
+      <button class="tile" type="button" data-full="g/w7.webp"><img src="g/w7.webp" alt="עבודה של תלמידה" loading="lazy" style="object-position:50% 40%"></button>
+      <button class="tile" type="button" data-full="g/w4.webp"><img src="g/w4.webp" alt="עבודה של תלמידה" loading="lazy" style="object-position:50% 50%"></button>
+      <button class="tile" type="button" data-full="g/w10.webp"><img src="g/w10.webp" alt="עבודה של תלמידה" loading="lazy" style="object-position:50% 50%"></button>
+      <button class="tile" type="button" data-full="g/w3.webp"><img src="g/w3.webp" alt="עבודה של תלמידה" loading="lazy" style="object-position:50% 40%"></button>
+      <button class="tile" type="button" data-full="g/w6.webp"><img src="g/w6.webp" alt="עבודה של תלמידה" loading="lazy" style="object-position:50% 62%"></button>
+      <button class="tile" type="button" data-full="g/w1.webp"><img src="g/w1.webp" alt="עבודה של תלמידה" loading="lazy" style="object-position:50% 50%"></button>
+      <button class="tile" type="button" data-full="g/w8.webp"><img src="g/w8.webp" alt="עבודה של תלמידה" loading="lazy" style="object-position:50% 48%"></button>
+      <button class="tile" type="button" data-full="g/w5.webp"><img src="g/w5.webp" alt="עבודה של תלמידה" loading="lazy" style="object-position:50% 50%"></button>
+      <button class="tile" type="button" data-full="g/w9.webp"><img src="g/w9.webp" alt="עבודה של תלמידה" loading="lazy" style="object-position:50% 50%"></button>
+      <button class="tile" type="button" data-full="g/w2.webp"><img src="g/w2.webp" alt="עבודה של תלמידה" loading="lazy" style="object-position:50% 42%"></button>
+    </div>
+  </div>
+  <div class="lb" id="lb" hidden><button type="button" class="lbx" aria-label="סגירה">×</button><img alt="עבודה של תלמידה"></div>
+</section>
+
+<section class="band steps">
+  <div class="wrap">
+    <h2>איך מתחילים?</h2>
+    <p class="sub">שלושה צעדים פשוטים</p>
+    <ol>
+      <li><span class="n">1</span><div><h3>שולחת לי הודעה בוואטסאפ</h3><p>לחיצה אחת על הכפתור, וההודעה כבר מוכנה לשליחה.</p></div></li>
+      <li><span class="n">2</span><div><h3>מתאמות שיחה קצרה</h3><p>נדבר, אכיר אותך, תשמעי על המועדים, המחיר ומה לומדים, ונבחר יחד את הקורס שמתאים לך.</p></div></li>
+      <li><span class="n">3</span><div><h3>מתחילות ללמוד</h3><p>מגיעה לסטודיו באור יהודה ולומדת בידיים.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band signup" id="signup">
+  <div class="wrap">
+    <div class="wabox">
+      <h2>שריון מקום</h2>
+      <p class="sub">שלחי לי הודעה בוואטסאפ, נקבע שיחה קצרה ואספר לך על המועדים הקרובים, המחיר ומה לומדים.</p>
+      <a class="btn wabtn wa" href="#" data-msg="היי ימית, אשמח לשמוע על המחזור הקרוב של הקורס"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>שלחי לי הודעה בוואטסאפ</a>
+      <p class="wanote">אני עונה תוך 12 שעות לכל היותר, ובדרך כלל הרבה פחות.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2>שאלות שאני שומעת הרבה</h2>
+    <details><summary>מאיזה גיל אפשר להצטרף?</summary><p>מגיל 13 ומעלה. הקבוצות קטנות, עד 2 תלמידות, כך שכל אחת מקבלת יחס אישי ותיקון בזמן אמת.</p></details>
+    <details><summary>אין לי שום ניסיון. זה בשבילי?</summary><p>בדיוק בשבילך. הקורס בנוי למתחילות ומתחילים מהיסודות: חומרים, חיטוי ומבנה הציפורן.</p></details>
+    <details><summary>כמה זמן הקורס?</summary><p>4 מפגשים של כ־5 שעות כל אחד, בסטודיו שלי באור יהודה. מי שרוצה ללמוד גם אקריל מוסיפה עוד 2 מפגשים.</p></details>
+    <details><summary>אני מקבלת תעודה?</summary><p>כן. בסוף הקורס יש עבודת גמר ומקבלים תעודה מקצועית.</p></details>
+    <details><summary>מה קורה אחרי שהקורס נגמר?</summary><p>אני ממשיכה ללוות אותך, ללא הגבלת זמן: 2 מפגשי צפייה בסטודיו בסיום הקורס, שליחת עבודות לתיקון ושיחות בוואטסאפ, עם מענה תוך 12 שעות לכל היותר. ואני עוזרת גם בצעדים הראשונים בעסק.</p></details>
+    <details><summary>כמה זה עולה ומתי הקבוצה הבאה?</summary><p>שלחי לי הודעה ונקבע שיחה קצרה. אספר לך על המועדים הקרובים, המחיר ומה בדיוק לומדים.</p></details>
+    <details><summary>ואם ארצה להמשיך הלאה?</summary><p>בשמחה! אחרי קורס הג'ל יש אפשרות להמשיך ללמוד בנייה באקריל, <strong>במחיר מוזל, בתוספת של 2 שיעורים בלבד</strong>. בסוף מקבלים תעודה מקצועית נוספת.</p></details>
+  </div>
+</section>
+
+<section class="band close">
+  <div class="wrap">
+    <h2>רוצה לשריין מקום במחזור ההרשמה הקרוב?</h2>
+    <p class="sub">שלחי לי הודעה, נקבע שיחה קצרה ואספר לך על המועדים הקרובים והמחיר.</p>
+    <a class="btn wa" href="#" data-msg="היי ימית, אשמח לשמוע על המחזור הקרוב של הקורס">לשריין מקום</a>
+  </div>
+</section>
+
+<a class="float wa" href="#" data-msg="היי ימית, אשמח לשמוע על המחזור הקרוב של הקורס" aria-label="שליחת הודעה בוואטסאפ"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+<footer>Bonita · ימית קרעין · קורסי ציפורניים באור יהודה</footer>
+
+
+
+<script>
+{
+  // מספר הוואטסאפ של ימית – בפורמט בינלאומי בלי 0 בהתחלה, לדוגמה 972501234567
+  const PHONE = '972509205588';
+
+  const courses = [
+    {t:"קורס לק ג'ל למתחילות", tag:"4 מפגשים · כ־5 שעות כל מפגש", c:'#c99aa5', d:"יסודות, חומרים וחיטוי, מניקור מכשירי ומבנה אנטומי, עבודה על מודליסטית בליווי צמוד, ובסוף עבודת גמר, סודות השיווק (צילום ושיווק) ותעודה מקצועית."},
+    {t:'מסלול אקריל', tag:'המשך · 2 שיעורים במחיר מוזל', c:'#8c4656', d:"אפשרות להמשך אחרי קורס הג'ל: בנייה באקריל ותעודה מקצועית נוספת."},
+    {t:'השתלמויות למקצועיות', tag:'למקצועיות', c:'#6b3241', d:'למי שכבר עובדת ורוצה לשדרג: טכניקות חדשות, עיצובים ודיוק בעבודה.'},
+    {t:'מיני קורס לילדות', tag:'לילדות', c:'#e6c8cd', d:'סדנה קצרה וכיפית: הכרת החומרים, טיפוח ועיצובים ראשונים.'}
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+  const cardsEl = document.getElementById('cards');
+  if (cardsEl) cardsEl.innerHTML = courses.map(k => `
+    <article class="card">
+      <div class="dot" style="background:${k.c}"><svg viewBox="-60 -220 120 230" width="22" height="34"><path d="M0-210C38-210 52-150 50-90L44 0H-44L-50-90C-52-150-38-210 0-210Z" fill="#fff" opacity=".9"/></svg></div>
+      <span class="tag">${esc(k.tag)}</span>
+      <h3>${esc(k.t)}</h3>
+      <p>${esc(k.d)}</p>
+      <a class="btn sm wa" data-msg="${esc('היי ימית, אשמח לפרטים על ' + k.t)}" href="#">לפרטים על הקורס</a>
+    </article>`).join('');
+
+  const facts=document.querySelector('.facts');
+  const fitFacts=()=>{if(!facts)return;let f=15;facts.style.fontSize=f+'px';const max=facts.parentElement.clientWidth;while(facts.scrollWidth>max&&f>9){f-=.5;facts.style.fontSize=f+'px'}};
+  fitFacts();addEventListener('resize',fitFacts);if(document.fonts)document.fonts.ready.then(fitFacts);
+  const vid=document.querySelector('.vbox video');
+  if (vid && window.fetch && window.URL) {
+    const srcEl=vid.querySelector('source'); const orig=srcEl.getAttribute('src');
+    let bad=false; const markBad=()=>{bad=true}; srcEl.addEventListener('error',markBad); vid.addEventListener('error',markBad);
+    fetch(orig).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{
+      if(!bad && !(vid.paused && vid.currentTime===0)) return;
+      const u=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));
+      srcEl.remove(); vid.src=u; vid.load();
+    }).catch(()=>{});
+  }
+  const lb=document.getElementById('lb'), lbi=lb.querySelector('img');
+  for (const t of document.querySelectorAll('.tile')) t.addEventListener('click',()=>{lbi.src=t.dataset.full;lb.hidden=false});
+  lb.addEventListener('click',e=>{if(e.target!==lbi)lb.hidden=true});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+  for (const a of document.querySelectorAll('.wa')) {
+    a.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(a.dataset.msg || '');
+    a.target = '_blank'; a.rel = 'noopener';
+  }
+}
+</script>
+</body>
+</html>
